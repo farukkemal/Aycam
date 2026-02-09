@@ -1,0 +1,1175 @@
+/* === GENEL TEMA === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: "Courier Prime", monospace;
+  background: #1a0a0f;
+  color: #fef3c7;
+  overflow: hidden;
+  cursor: default;
+  position: relative;
+}
+
+/* Hareketli Gradyan Katmanı */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(139, 38, 53, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(196, 91, 106, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+  animation: backgroundPulse 8s ease-in-out infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes backgroundPulse {
+
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* === UÇAN KALPLER === */
+.floating-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-hearts .heart {
+  position: absolute;
+  bottom: -50px;
+  font-size: 1.5rem;
+  opacity: 0.6;
+  animation: floatHeart 10s ease-in-out infinite;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.6;
+  }
+
+  90% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(-100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  background: #1a0a0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.loading-content {
+  padding: 2rem 3rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(248, 250, 252, 0.2);
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 40px rgba(15, 23, 42, 0.9);
+}
+
+.typewriter {
+  font-family: "Courier Prime", monospace;
+  font-size: 1.3rem;
+  color: #fef3c7;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 2px solid #fef3c7;
+  animation: typing 3s steps(30, end), blink-caret 0.7s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+
+  from,
+  to {
+    border-color: transparent;
+  }
+
+  50% {
+    border-color: #fef3c7;
+  }
+}
+
+/* === ANA YAPI === */
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.case-main {
+  flex: 1 1 auto;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.case-header h1 {
+  font-size: 1.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.intro-text {
+  margin-top: 0.75rem;
+  font-size: 0.96rem;
+  color: #e5e7eb;
+  max-width: 40rem;
+}
+
+.stage-layout {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+/* === POLAROID ANA SAHNE === */
+.stage-polaroid-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.polaroid {
+  background: #fff;
+  padding: 15px 15px 40px 15px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.main-polaroid {
+  width: min(460px, 100%);
+  transform: rotate(-1.2deg);
+}
+
+.polaroid-photo {
+  flex: 1 1 auto;
+  border-radius: 0.35rem;
+  overflow: hidden;
+}
+
+.polaroid-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-caption {
+  margin-top: 10px;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.4rem;
+  color: #111827;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* === SAĞ PANEL (METİN, ŞİFRELER) === */
+.stage-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stage-story {
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.clue-block {
+  margin-top: 0.3rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px dashed rgba(248, 250, 252, 0.25);
+}
+
+.clue-question {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.1rem;
+  color: #facc15;
+  margin-bottom: 0.4rem;
+}
+
+.clue-input-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+
+.clue-input-row input {
+  flex: 1 1 auto;
+  padding: 0.55rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.8);
+  background: rgba(15, 23, 42, 0.95);
+  color: #fefce8;
+  font-family: "Courier Prime", monospace;
+  font-size: 0.9rem;
+}
+
+.clue-input-row button {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: none;
+  background-image: linear-gradient(120deg, #fb7185, #ec4899);
+  color: #fefce8;
+  font-family: "Courier Prime", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.clue-feedback {
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.clue-feedback.success {
+  color: #bbf7d0;
+}
+
+.clue-feedback.error {
+  color: #fecaca;
+}
+
+.final-code-block {
+  margin-top: 0.6rem;
+  padding: 1rem 1.1rem;
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(248, 250, 252, 0.25);
+}
+
+.final-code-text {
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+
+.final-code-hint {
+  font-size: 0.85rem;
+  color: #e5e7eb;
+  margin-bottom: 0.4rem;
+}
+
+/* === ROMANTİK BUTON === */
+.romantic-button {
+  margin-top: 0.6rem;
+  padding: 0.85rem 1.8rem;
+  border-radius: 9999px;
+  border: none;
+  outline: none;
+  background-image: linear-gradient(120deg, #fb7185, #ec4899, #f97316);
+  background-size: 200% 200%;
+  color: #fefce8;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow:
+    0 0 20px rgba(248, 113, 113, 0.7),
+    0 0 35px rgba(236, 72, 153, 0.8);
+  animation:
+    pulse 1.8s infinite,
+    gradientShift 7s ease infinite;
+  align-self: flex-start;
+}
+
+.romantic-button:hover {
+  box-shadow:
+    0 0 25px rgba(248, 113, 113, 0.9),
+    0 0 40px rgba(236, 72, 153, 0.9);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* === PROGRESS === */
+.stage-progress {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.clue-counter {
+  color: #facc15;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 920px) {
+  #app {
+    padding: 1.5rem;
+  }
+
+  .stage-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .main-polaroid {
+    margin-bottom: 1rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .stage-panel {
+    order: 2;
+  }
+
+  .stage-polaroid-wrapper {
+    order: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  #app {
+    height: auto;
+    min-height: 100vh;
+    padding: 1rem;
+  }
+
+  .case-main {
+    gap: 1.2rem;
+  }
+
+  .case-header h1 {
+    font-size: 1.4rem;
+    line-height: 1.3;
+  }
+
+  .intro-text {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .main-polaroid {
+    padding: 12px 12px 35px 12px;
+  }
+
+  .polaroid-caption {
+    font-size: 1.1rem;
+  }
+
+  .stage-story {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .clue-block {
+    padding: 0.7rem 0.85rem;
+  }
+
+  .clue-question {
+    font-size: 1rem;
+  }
+
+  .clue-input-row {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .clue-input-row input,
+  .clue-input-row button {
+    width: 100%;
+  }
+
+  .romantic-button {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .stage-progress {
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+  }
+
+  .final-code-block {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .final-code-text,
+  .final-code-hint {
+    font-size: 0.88rem;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+/* === LOADING EKRANI === */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, #1e293b 0%, #020617 60%, #000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.loading-content {
+  padding: 2rem 3rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(248, 250, 252, 0.2);
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 40px rgba(15, 23, 42, 0.9);
+}
+
+.typewriter {
+  font-family: "Courier Prime", monospace;
+  font-size: 1.3rem;
+  color: #fef3c7;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 2px solid #fef3c7;
+  animation: typing 3s steps(30, end), blink-caret 0.7s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+
+  from,
+  to {
+    border-color: transparent;
+  }
+
+  50% {
+    border-color: #fef3c7;
+  }
+}
+
+/* === UYGULAMA YAPISI === */
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 2rem 2rem 2rem 2rem;
+  gap: 1.5rem;
+}
+
+.case-main {
+  flex: 1 1 auto;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.case-header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.intro-text {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: #e5e7eb;
+  max-width: 32rem;
+}
+
+.stage-container {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.stage-media {
+  position: relative;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: radial-gradient(circle at top left, #1f2937, #020617 65%);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.6),
+    inset 0 0 40px rgba(15, 23, 42, 0.9);
+}
+
+.stage-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(0.1) contrast(1.1);
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.stage-media:hover img {
+  transform: scale(1.03);
+  filter: grayscale(0) contrast(1.2);
+}
+
+.stage-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stage-description {
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.stage-progress {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+/* === ROMANTİK BUTON === */
+.romantic-button {
+  margin-top: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 9999px;
+  border: none;
+  outline: none;
+  background-image: linear-gradient(120deg, #fb7185, #ec4899, #f97316);
+  background-size: 200% 200%;
+  color: #fefce8;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow:
+    0 0 20px rgba(248, 113, 113, 0.6),
+    0 0 35px rgba(236, 72, 153, 0.6);
+  animation:
+    pulse 1.8s infinite,
+    gradientShift 6s ease infinite;
+}
+
+.romantic-button:hover {
+  box-shadow:
+    0 0 25px rgba(248, 113, 113, 0.9),
+    0 0 40px rgba(236, 72, 153, 0.9);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* === FADE GEÇİŞLERİ === */
+.fade {
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.fade-out {
+  opacity: 0;
+}
+
+.fade-in {
+  opacity: 1;
+}
+
+/* === YAĞMUR EFEKTİ === */
+#rain-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body.rain-active #rain-overlay {
+  opacity: 1;
+}
+
+body.rain-active #rain-overlay::before,
+body.rain-active #rain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background-image: radial-gradient(circle at 10px 10px, rgba(148, 163, 184, 0.3) 0, transparent 40%);
+  background-size: 40px 60px;
+  opacity: 0.5;
+  animation: rainMove 3.5s linear infinite;
+}
+
+body.rain-active #rain-overlay::after {
+  opacity: 0.35;
+  animation-duration: 2.4s;
+  transform: translateX(30px);
+}
+
+@keyframes rainMove {
+  0% {
+    transform: translate3d(0, -20%, 0) skewX(-10deg);
+  }
+
+  100% {
+    transform: translate3d(0, 20%, 0) skewX(-10deg);
+  }
+}
+
+/* === KAR EFEKTİ === */
+#snow-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body.snow-active #snow-overlay {
+  opacity: 1;
+}
+
+body.snow-active #snow-overlay::before,
+body.snow-active #snow-overlay::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background-image: radial-gradient(circle, rgba(248, 250, 252, 0.9) 0, transparent 55%);
+  background-size: 18px 18px;
+  opacity: 0.6;
+  animation: snowFall 16s linear infinite;
+}
+
+body.snow-active #snow-overlay::after {
+  opacity: 0.4;
+  animation-duration: 22s;
+  transform: translateX(40px);
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -20%, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 20%, 0);
+  }
+}
+
+/* === SIDEBAR / DEDEKTİF DEFTERİ === */
+.case-sidebar {
+  position: relative;
+  width: 260px;
+  flex: 0 0 auto;
+  font-family: "Dancing Script", cursive;
+  color: #fef3c7;
+
+  background:
+    radial-gradient(circle at top left, rgba(148, 163, 184, 0.3), transparent 60%),
+    linear-gradient(135deg, #f5f5dc 0%, #e5d5a4 40%, #d1b98b 100%);
+  background-blend-mode: multiply;
+  border-radius: 0.75rem;
+  padding: 1.2rem 1rem 1.4rem 1.4rem;
+  box-shadow:
+    0 16px 30px rgba(0, 0, 0, 0.6),
+    inset 0 0 20px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  transform: rotate(-1.2deg);
+  transition: transform 0.6s ease, box-shadow 0.6s ease, transform 0.6s ease,
+    background 0.6s ease;
+}
+
+.case-sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0.5rem 0.4rem auto auto;
+  height: 10px;
+  background: repeating-linear-gradient(90deg,
+      rgba(0, 0, 0, 0.4),
+      rgba(0, 0, 0, 0.4) 2px,
+      transparent 2px,
+      transparent 4px);
+  opacity: 0.5;
+}
+
+.case-sidebar h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+
+#notes-list {
+  list-style: none;
+  margin-top: 0.4rem;
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+#notes-list li {
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+#notes-list li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #7c2d12;
+}
+
+/* Stage altındaki gizli ipucu */
+.stage-hint {
+  font-family: "Dancing Script", cursive;
+  font-size: 1rem;
+  color: #facc15;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.stage-hint.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === ŞİFRE PANELİ / FLOATING DEFTER === */
+.case-sidebar.sidebar-panel-active {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(0deg) scale(1.05);
+  z-index: 50;
+  box-shadow:
+    0 0 40px rgba(248, 250, 252, 0.8),
+    0 0 80px rgba(248, 113, 113, 0.9);
+}
+
+.password-panel {
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed rgba(124, 45, 18, 0.7);
+}
+
+.password-hint {
+  font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+}
+
+.password-panel input {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  font-family: "Courier Prime", monospace;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  background: rgba(243, 244, 246, 0.9);
+  color: #111827;
+}
+
+.password-panel button {
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(120deg, #0f172a, #111827);
+  color: #fef9c3;
+  font-family: "Courier Prime", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.password-panel button:hover {
+  box-shadow:
+    0 0 16px rgba(15, 23, 42, 0.8),
+    0 0 28px rgba(15, 23, 42, 0.8);
+}
+
+.password-message {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.password-message.error {
+  color: #7f1d1d;
+}
+
+.password-message.success {
+  color: #166534;
+}
+
+/* === KUTLAMA OVERLAY / KALPLER === */
+#celebration-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 40;
+  background: radial-gradient(circle at top, rgba(15, 23, 42, 0.7), transparent 60%);
+}
+
+#celebration-overlay.hidden {
+  display: none;
+}
+
+.celebration-heart,
+.celebration-photo {
+  position: absolute;
+  animation: floatUp 6s linear forwards;
+}
+
+.celebration-heart {
+  font-size: 1.6rem;
+  color: #fb7185;
+}
+
+.celebration-photo {
+  width: 60px;
+  height: 60px;
+  border-radius: 0.4rem;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
+}
+
+.celebration-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(20vh) scale(0.8);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-40vh) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* === FLIP-BOOK ALBÜM === */
+#album-view {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.96), #020617);
+  z-index: 60;
+}
+
+#album-view.hidden {
+  display: none;
+}
+
+.album-book {
+  width: min(860px, 90vw);
+  height: min(540px, 80vh);
+  background: linear-gradient(135deg, #111827, #020617);
+  border-radius: 1.2rem;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.8),
+    0 0 40px rgba(248, 250, 252, 0.25);
+  padding: 1.5rem 1.8rem 1.3rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  transform: scale(0.9);
+  opacity: 0;
+  transition: transform 0.7s ease, opacity 0.7s ease;
+}
+
+.album-book.zoom-in {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.album-page {
+  flex: 1 1 auto;
+  border-radius: 0.9rem;
+  background: radial-gradient(circle at top left, #111827, #020617 70%);
+  border: 1px solid rgba(55, 65, 81, 0.8);
+  overflow: hidden;
+  padding: 1.2rem 1.4rem;
+  transform-origin: left center;
+  transition: transform 0.6s ease;
+}
+
+.album-page.flip {
+  transform: rotateY(-6deg);
+}
+
+.album-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.polaroid {
+  background: #fff;
+  padding: 15px 15px 40px 15px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+  border-radius: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: rotate(-1.5deg);
+}
+
+.polaroid:nth-child(2n) {
+  transform: rotate(1.8deg);
+}
+
+.polaroid-photo {
+  flex: 1 1 auto;
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.polaroid-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-caption {
+  margin-top: 0.6rem;
+  font-family: "Dancing Script", cursive;
+  font-size: 0.95rem;
+  color: #111827;
+}
+
+.album-page-index {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  text-align: right;
+}
+
+.album-controls {
+  margin-top: 0.9rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.album-controls button {
+  padding: 0.4rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: linear-gradient(120deg, #020617, #111827);
+  color: #e5e7eb;
+  font-family: "Courier Prime", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.album-controls button:hover {
+  box-shadow:
+    0 0 16px rgba(148, 163, 184, 0.8),
+    0 0 22px rgba(148, 163, 184, 0.8);
+}
+
+/* Final sayfa formu */
+.future-form-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.future-form-wrapper h2 {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.6rem;
+  color: #fef3c7;
+}
+
+.future-form-wrapper p {
+  font-size: 0.95rem;
+}
+
+.future-form {
+  margin-top: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.future-form input {
+  padding: 0.6rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.8);
+  background: rgba(15, 23, 42, 0.95);
+  color: #fefce8;
+  font-family: "Courier Prime", monospace;
+  font-size: 0.9rem;
+}
+
+.future-form button {
+  align-self: flex-start;
+  padding: 0.5rem 1.4rem;
+  border-radius: 999px;
+  border: none;
+  background-image: linear-gradient(120deg, #fb7185, #ec4899);
+  color: #fefce8;
+  font-family: "Dancing Script", cursive;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.future-message {
+  font-size: 0.9rem;
+  color: #bbf7d0;
+}

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ayça &amp; Faruk – Anı Albümü</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Dancing+Script:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* === ALBÜM SAYFASI ÖZEL STİLLER === */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: "Courier Prime", monospace;
+      background: #1a0a0f;
+      color: #fef3c7;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Hareketli Gradyan Katmanı */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(139, 38, 53, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(196, 91, 106, 0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+      animation: backgroundPulse 8s ease-in-out infinite;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    @keyframes backgroundPulse {
+
+      0%,
+      100% {
+        opacity: 0.8;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+    }
+
+    /* === UÇAN KALPLER === */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-hearts .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 1.5rem;
+      opacity: 0.6;
+      animation: floatHeart 10s ease-in-out infinite;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.6;
+      }
+
+      90% {
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* === LOADING EKRANI === */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: #1a0a0f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .loading-content {
+      padding: 2rem 3rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(248, 250, 252, 0.2);
+      background: rgba(15, 23, 42, 0.9);
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .typewriter {
+      font-family: "Courier Prime", monospace;
+      font-size: 1.3rem;
+      color: #fef3c7;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid #fef3c7;
+      animation: typing 3s steps(30, end), blink-caret 0.7s step-end infinite;
+    }
+
+    @keyframes typing {
+      from {
+        width: 0;
+      }
+
+      to {
+        width: 100%;
+      }
+    }
+
+    @keyframes blink-caret {
+
+      from,
+      to {
+        border-color: transparent;
+      }
+
+      50% {
+        border-color: #fef3c7;
+      }
+    }
+
+    /* === ALBÜM APP CONTAINER === */
+    #album-app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    /* === HEADER === */
+    .album-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      max-width: 600px;
+    }
+
+    .album-header h1 {
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #fef3c7, #fb7185, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .album-header .intro-text {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    /* === ALBÜM KİTAP === */
+    .album-book {
+      width: min(600px, 95vw);
+      background: linear-gradient(135deg, #111827, #020617);
+      border-radius: 1.2rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.8),
+        0 0 60px rgba(248, 113, 113, 0.15);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      transform: scale(0.9);
+      opacity: 0;
+      transition: transform 0.7s ease, opacity 0.7s ease;
+    }
+
+    .album-book.zoom-in {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    /* === ALBÜM SAYFA === */
+    .album-page {
+      border-radius: 0.9rem;
+      background: radial-gradient(circle at top left, #111827, #020617 70%);
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      padding: 1rem;
+    }
+
+    .album-page-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* === 2x2 GRID === */
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    /* === ÖZEL GRID DÜZENLER === */
+    .album-grid.grid-3 {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto auto;
+    }
+
+    .album-grid.grid-3 .polaroid:nth-child(3) {
+      grid-column: 1 / -1;
+      max-width: 50%;
+      margin: 0 auto;
+    }
+
+    .album-grid.grid-2-childhood {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: 1fr;
+      gap: 1rem;
+    }
+
+    .album-grid.grid-2-childhood .polaroid {
+      max-width: 100%;
+    }
+
+    /* === POLAROİD === */
+    .polaroid {
+      background: #fff;
+      padding: 10px 10px 30px 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      border-radius: 0.35rem;
+      display: flex;
+      flex-direction: column;
+      transform: rotate(-1deg);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .polaroid:nth-child(2) {
+      transform: rotate(1.5deg);
+    }
+
+    .polaroid:nth-child(3) {
+      transform: rotate(0.8deg);
+    }
+
+    .polaroid:nth-child(4) {
+      transform: rotate(-1.2deg);
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .polaroid-photo {
+      aspect-ratio: 1 / 1;
+      border-radius: 0.2rem;
+      overflow: hidden;
+      background: linear-gradient(135deg, #374151, #1f2937);
+    }
+
+    .polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* === POLAROİD CAPTION - DAHA BÜYÜK === */
+    .polaroid-caption {
+      margin-top: 10px;
+      font-family: "Dancing Script", cursive;
+      font-size: 1.4rem;
+      color: #111827;
+      line-height: 1.3;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* === SAYFA İNDEKSİ === */
+    .album-page-index {
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    /* === KONTROLLER === */
+    .album-controls {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .album-controls button.hidden {
+      display: none;
+    }
+
+    .album-controls button {
+      padding: 0.6rem 1.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: linear-gradient(120deg, #fb7185, #ec4899);
+      color: #fefce8;
+      font-family: "Dancing Script", cursive;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(248, 113, 113, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .album-controls button:hover {
+      box-shadow: 0 0 30px rgba(248, 113, 113, 0.8);
+      transform: scale(1.05);
+    }
+
+    /* === ÇOCUKLUK SAYFASI ÖZEL STİL === */
+    .childhood-title {
+      text-align: center;
+      font-family: "Dancing Script", cursive;
+      font-size: 1.3rem;
+      color: #fef3c7;
+      margin-bottom: 0.75rem;
+    }
+
+    /* === MOBİL UYUMLULUK === */
+    @media (max-width: 640px) {
+      #album-app {
+        padding: 0.75rem;
+        justify-content: flex-start;
+        padding-top: 1.5rem;
+      }
+
+      .album-header {
+        margin-bottom: 1rem;
+      }
+
+      .album-header h1 {
+        font-size: 1.4rem;
+      }
+
+      .album-header .intro-text {
+        font-size: 0.85rem;
+      }
+
+      .album-book {
+        width: 100%;
+        padding: 0.75rem;
+        border-radius: 0.9rem;
+      }
+
+      .album-page {
+        padding: 0.6rem;
+      }
+
+      .album-grid {
+        gap: 0.5rem;
+      }
+
+      .polaroid {
+        padding: 6px 6px 20px 6px;
+      }
+
+      .polaroid-caption {
+        font-size: 1.1rem;
+        margin-top: 8px;
+      }
+
+      .album-page-index {
+        font-size: 0.7rem;
+      }
+
+      .album-controls button {
+        padding: 0.5rem 1.4rem;
+        font-size: 0.9rem;
+      }
+
+      .childhood-title {
+        font-size: 1.1rem;
+      }
+
+      .album-grid.grid-3 .polaroid:nth-child(3) {
+        max-width: 70%;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .album-header h1 {
+        font-size: 1.2rem;
+      }
+
+      .polaroid-caption {
+        font-size: 0.95rem;
+      }
+
+      .polaroid {
+        padding: 5px 5px 16px 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating Hearts Background -->
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-content">
+      <div class="typewriter">Dava dosyaları yükleniyor...</div>
+    </div>
+  </div>
+
+  <div id="album-app" class="hidden">
+    <!-- Header -->
+    <header class="album-header">
+      <h1>💕 Kalbin Gizli Albümü 💕</h1>
+      <p class="intro-text">
+        Tüm şifreleri çözdün ve dosyanın sonuna ulaştın. Şimdi bu davanın aslında
+        bir aşk dosyası olduğunu hatırlama zamanı.
+      </p>
+    </header>
+
+    <!-- Albüm Kitabı -->
+    <div class="album-book">
+      <div id="album-page" class="album-page">
+        <!-- JS ile dolacak -->
+      </div>
+      <div class="album-controls">
+        <button id="album-prev-btn" type="button" class="hidden">⬅️ Önceki Sayfa</button>
+        <button id="album-next-btn" type="button">Sonraki Sayfa ❤️</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const albumPhotos = [
+      { src: "images/1.jpeg", caption: "İlk çiçekle seni beklediğim o gün." },
+      { src: "images/2.jpeg", caption: "Moda'daki yağmurlu çıkma teklifi." },
+      { src: "images/3.jpeg", caption: "O kafede, ailenle konuşurken seni izlediğim an." },
+      { src: "images/4.jpeg", caption: "Galata'ya yakın, gözümde sadece senin olduğun kare." },
+      { src: "images/5.jpeg", caption: "Haliç'te, köprüde, rüzgârla karışık kalp atışlarımız." },
+      { src: "images/6.jpeg", caption: "FinBot'un ilk fuarında yanımda oluşun." },
+      { src: "images/7.jpeg", caption: "Metroda yurt yolunda, yan yana olmanın huzuru." },
+      { src: "images/8.jpeg", caption: "Friends figürleri, burger kokusu ve bitmeyen sohbetler." },
+      { src: "images/9.jpeg", caption: "Muhabbet Ocakbaşı'nın aynasında biz ve aile sıcaklığı." },
+      { src: "images/10.jpeg", caption: "Jazz club yerine yağmur altında alınan birlikte kararlar." },
+      { src: "images/11.jpeg", caption: "Yılın ilk karı, yanağına kondurduğum ilk öpücük." },
+      { src: "images/12.jpeg", caption: "5–0 tavla maçı ve kolunun altındaki tavla kutusu." },
+      { src: "images/13.jpeg", caption: "Yarım kalbin, senin elinle tamamlandığı an." },
+      { src: "images/14.jpeg", caption: "Nevada'da farklı masalar, farklı anılar ama hep aynı biz." },
+      { src: "images/15.jpeg", caption: "Toplantı bittiğinde sen ayağa kalktın... O an benim için zaman durdu ve sadece sen kaldın." },
+      { src: "images/16.jpeg", caption: "Benim çocukluğum: duvara yaslanmış, geleceği bilmeden gülen hâlim." },
+      { src: "images/17.jpeg", caption: "Senin çocukluğun: küçük bir sandalyede oturup dünyaya bakan hâlin." },
+    ];
+
+    // Özel sayfa yapısı:
+    // Sayfa 1: 1-4 (2x2)
+    // Sayfa 2: 5-8 (2x2)
+    // Sayfa 3: 9-12 (2x2)
+    // Sayfa 4: 13-15 (3 görsel - 2x1 + 1 ortalanmış)
+    // Sayfa 5: 16-17 (çocukluk fotoğrafları - yan yana)
+    // Sayfa 6: Yeni anılar (2x2 boş polaroidler)
+
+    const TOTAL_PAGES = 6;
+
+    const loadingScreen = document.getElementById("loading-screen");
+    const albumApp = document.getElementById("album-app");
+    const albumPage = document.getElementById("album-page");
+    const albumNextBtn = document.getElementById("album-next-btn");
+
+    let currentPage = 0;
+
+    function renderAlbumPage(index) {
+      let html = '';
+
+      // Sayfa 1: Fotoğraf 1-4 (2x2)
+      if (index === 0) {
+        const slice = albumPhotos.slice(0, 4);
+        html = `
+          <div class="album-page-inner">
+            <div class="album-grid">
+              ${slice.map((p) => `
+                <div class="polaroid">
+                  <div class="polaroid-photo">
+                    <img src="${p.src}" alt="Anı" loading="lazy" />
+                  </div>
+                  <div class="polaroid-caption">${p.caption}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="album-page-index">Sayfa ${index + 1} / ${TOTAL_PAGES}</div>
+          </div>
+        `;
+      }
+      // Sayfa 2: Fotoğraf 5-8 (2x2)
+      else if (index === 1) {
+        const slice = albumPhotos.slice(4, 8);
+        html = `
+          <div class="album-page-inner">
+            <div class="album-grid">
+              ${slice.map((p) => `
+                <div class="polaroid">
+                  <div class="polaroid-photo">
+                    <img src="${p.src}" alt="Anı" loading="lazy" />
+                  </div>
+                  <div class="polaroid-caption">${p.caption}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="album-page-index">Sayfa ${index + 1} / ${TOTAL_PAGES}</div>
+          </div>
+        `;
+      }
+      // Sayfa 3: Fotoğraf 9-12 (2x2)
+      else if (index === 2) {
+        const slice = albumPhotos.slice(8, 12);
+        html = `
+          <div class="album-page-inner">
+            <div class="album-grid">
+              ${slice.map((p) => `
+                <div class="polaroid">
+                  <div class="polaroid-photo">
+                    <img src="${p.src}" alt="Anı" loading="lazy" />
+                  </div>
+                  <div class="polaroid-caption">${p.caption}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="album-page-index">Sayfa ${index + 1} / ${TOTAL_PAGES}</div>
+          </div>
+        `;
+      }
+      // Sayfa 4: Fotoğraf 13-15 (3 görsel - 2x1 + 1 ortalanmış)
+      else if (index === 3) {
+        const slice = albumPhotos.slice(12, 15);
+        html = `
+          <div class="album-page-inner">
+            <div class="album-grid grid-3">
+              ${slice.map((p) => `
+                <div class="polaroid">
+                  <div class="polaroid-photo">
+                    <img src="${p.src}" alt="Anı" loading="lazy" />
+                  </div>
+                  <div class="polaroid-caption">${p.caption}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="album-page-index">Sayfa ${index + 1} / ${TOTAL_PAGES}</div>
+          </div>
+        `;
+      }
+      // Sayfa 5: Fotoğraf 16-17 (çocukluk fotoğrafları - yan yana 1x1)
+      else if (index === 4) {
+        const slice = albumPhotos.slice(15, 17);
+        html = `
+          <div class="album-page-inner">
+            <div class="childhood-title">👶 Bizim Küçüklüğümüz 👶</div>
+            <div class="album-grid grid-2-childhood">
+              ${slice.map((p) => `
+                <div class="polaroid">
+                  <div class="polaroid-photo">
+                    <img src="${p.src}" alt="Anı" loading="lazy" />
+                  </div>
+                  <div class="polaroid-caption">${p.caption}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="album-page-index">Sayfa ${index + 1} / ${TOTAL_PAGES}</div>
+          </div>
+        `;
+      }
+      // Sayfa 6: Yeni Anılar (2x2 boş polaroidler)
+      else if (index === 5) {
+        html = `
+          <div class="album-page-inner">
+            <div class="childhood-title">✨ Gelecekte Eklenecek Anılarımız ✨</div>
+            <div class="album-grid">
+              <div class="polaroid">
+                <div class="polaroid-photo"></div>
+                <div class="polaroid-caption">Yeni Anı 1 – Bir gün gideceğimiz yer.</div>
+              </div>
+              <div class="polaroid">
+                <div class="polaroid-photo"></div>
+                <div class="polaroid-caption">Yeni Anı 2 – Belki başka bir şehir.</div>
+              </div>
+              <div class="polaroid">
+                <div class="polaroid-photo"></div>
+                <div class="polaroid-caption">Yeni Anı 3 – Sadece ikimizin bildiği köşe.</div>
+              </div>
+              <div class="polaroid">
+                <div class="polaroid-photo"></div>
+                <div class="polaroid-caption">Yeni Anı 4 – Sonsuza kadar seninle...</div>
+              </div>
+            </div>
+            <div class="album-page-index">Sayfa ${index + 1} / ${TOTAL_PAGES}</div>
+          </div>
+        `;
+      }
+
+      albumPage.innerHTML = html;
+
+      // Geri buton görünürlüğü
+      const albumPrevBtn = document.getElementById("album-prev-btn");
+      if (index === 0) {
+        albumPrevBtn.classList.add("hidden");
+      } else {
+        albumPrevBtn.classList.remove("hidden");
+      }
+
+      // Son sayfada ileri buton değiştir
+      if (index === TOTAL_PAGES - 1) {
+        albumNextBtn.textContent = "Sonsuza Kadar 💕";
+        albumNextBtn.disabled = true;
+        albumNextBtn.style.opacity = "0.7";
+      } else {
+        albumNextBtn.textContent = "Sonraki Sayfa ❤️";
+        albumNextBtn.disabled = false;
+        albumNextBtn.style.opacity = "1";
+      }
+    }
+
+    function startAlbum() {
+      renderAlbumPage(currentPage);
+
+      const albumBook = document.querySelector(".album-book");
+      if (albumBook) {
+        setTimeout(() => {
+          albumBook.classList.add("zoom-in");
+        }, 100);
+      }
+
+      // Geri buton
+      const albumPrevBtn = document.getElementById("album-prev-btn");
+      albumPrevBtn.addEventListener("click", () => {
+        if (currentPage > 0) {
+          currentPage -= 1;
+          renderAlbumPage(currentPage);
+        }
+      });
+
+      // İleri buton
+      albumNextBtn.addEventListener("click", () => {
+        if (currentPage < TOTAL_PAGES - 1) {
+          currentPage += 1;
+          renderAlbumPage(currentPage);
+        }
+      });
+    }
+
+    // Uçan Kalpler Oluştur
+    function createFloatingHearts() {
+      const container = document.getElementById('floatingHearts');
+      const hearts = ['💕', '❤️', '💖', '💗', '💝', '💘', '✨', '🌹'];
+
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDelay = Math.random() * 10 + 's';
+        heart.style.animationDuration = (8 + Math.random() * 6) + 's';
+        container.appendChild(heart);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      createFloatingHearts();
+      albumApp.classList.remove("hidden");
+
+      setTimeout(() => {
+        loadingScreen.style.transition = "opacity 0.8s ease";
+        loadingScreen.style.opacity = "0";
+
+        setTimeout(() => {
+          loadingScreen.style.display = "none";
+        }, 900);
+      }, 1500);
+
+      startAlbum();
+    });
+  </script>
+</body>
+
+</html>

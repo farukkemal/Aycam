@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayça &amp; Faruk – Gizli Aşk Dosyası</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Dancing+Script:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Polaroid yazı boyutu - doğrudan override */
+    .polaroid-caption {
+      font-size: 1.4rem !important;
+      font-weight: 700 !important;
+      line-height: 1.3 !important;
+      margin-top: 10px !important;
+    }
+
+    @media (max-width: 640px) {
+      .polaroid-caption {
+        font-size: 1.1rem !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating Hearts Background -->
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-content">
+      <div class="typewriter" id="loading-text">Dava dosyaları yükleniyor...</div>
+    </div>
+  </div>
+
+  <!-- Ana Uygulama -->
+  <div id="app" class="hidden">
+    <main class="case-main">
+      <header class="case-header">
+        <h1>Gizli Aşk Dosyası</h1>
+        <p class="intro-text">
+          Bu bir aşk hikâyesi gibi görünse de… Aslında bu, sadece
+          senin çözebileceğin bir dosya. Her fotoğraf bir kanıt,
+          her his bir ipucu. Hazırsan, dedektif kalbini aç.
+        </p>
+      </header>
+
+      <section class="stage-layout">
+        <!-- Sol: Polaroid sahne -->
+        <div class="stage-polaroid-wrapper">
+          <div class="polaroid main-polaroid">
+            <div class="polaroid-photo">
+              <img id="stage-image" src="images/1.jpeg" alt="Anı fotoğrafı" loading="lazy" />
+            </div>
+            <div class="polaroid-caption" id="stage-caption"></div>
+          </div>
+        </div>
+
+        <!-- Sağ: Metinler ve şifre alanları -->
+        <div class="stage-panel">
+          <p id="stage-story" class="stage-story"></p>
+
+          <div id="clue-block" class="clue-block hidden">
+            <p id="clue-question" class="clue-question"></p>
+            <div class="clue-input-row">
+              <input id="clue-answer-input" type="text" autocomplete="off" placeholder="Şifreyi tahmin et..." />
+              <button id="clue-check-button" type="button">Kontrol Et</button>
+            </div>
+            <p id="clue-feedback" class="clue-feedback"></p>
+          </div>
+
+          <div id="final-code-block" class="final-code-block hidden">
+            <p class="final-code-text">
+              Tüm ipuçlarını topladın. Şimdi hepsini sırayla, boşluk bırakmadan yaz.
+            </p>
+            <p class="final-code-hint">
+              İpucu: Tarih + köprü + dizi çifti + tavla skoru + kafenin adı.
+            </p>
+            <div class="clue-input-row">
+              <input id="final-code-input" type="text" autocomplete="off" placeholder="Tüm şifreleri birleştir..." />
+              <button id="final-code-button" type="button">Dosyayı Aç</button>
+            </div>
+            <p id="final-code-feedback" class="clue-feedback"></p>
+          </div>
+
+          <button id="prev-button" class="romantic-button hidden">
+            ⬅️ Önceki Anı
+          </button>
+
+          <button id="romantic-button" class="romantic-button">
+            Kalbimin derinliklerine inelim...
+          </button>
+
+          <div class="stage-progress">
+            <span id="stage-counter">1 / 17</span>
+            <span id="clue-counter" class="clue-counter"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Uçan Kalpler Oluştur
+    function createFloatingHearts() {
+      const container = document.getElementById('floatingHearts');
+      const hearts = ['💕', '❤️', '💖', '💗', '💝', '💘', '✨', '🌹'];
+
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDelay = Math.random() * 10 + 's';
+        heart.style.animationDuration = (8 + Math.random() * 6) + 's';
+        container.appendChild(heart);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', createFloatingHearts);
+  </script>
+  <script src="app.js"></script>
+</body>
+
+</html>
